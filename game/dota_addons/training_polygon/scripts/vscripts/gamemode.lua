@@ -67,6 +67,7 @@ require('gamemodes/lasthit_training/lasthit_training')
 require('gamemodes/test_sandbox/test_sandbox')--for testing stuff, not actual gamemode, visivle only in tools
 require('gamemodes/aim_compet/aim_compet')
 require('gamemodes/invoke_training/invoke_training')
+require('gamemodes/invoker_procast/invoker_procast')
 --[[ require('gamemodes/aim_legacy/aim_legacy') ]]
 function GameMode:activateGameMode( args )
   GamemodeManager:SetActiveGamemode(args['gameModeName'])
@@ -224,6 +225,7 @@ function GameMode:InitGameMode()
   LinkLuaModifier("modifier_invulnerable_custom", "libraries/modifiers/modifier_invulnerable_custom.lua", LUA_MODIFIER_MOTION_NONE)
   LinkLuaModifier("modifier_disarmed_custom", "libraries/modifiers/modifier_disarmed_custom.lua", LUA_MODIFIER_MOTION_NONE)
   LinkLuaModifier("modifier_bonus_attack_speed", "libraries/modifiers/modifier_bonus_attack_speed.lua", LUA_MODIFIER_MOTION_NONE)
+  LinkLuaModifier("modifier_invoker_procast_status_resistance", "gamemodes/invoker_procast/modifier_invoker_procast_status_resistance.lua", LUA_MODIFIER_MOTION_NONE)
   --[[ LinkLuaModifier("modifier_attack_tracker", "gamemodes/lasthit_training/modifier_attack_tracker.lua", LUA_MODIFIER_MOTION_NONE) ]]
   LinkLuaModifier("modifier_bonus_attack_damage", "libraries/modifiers/modifier_bonus_attack_damage.lua", LUA_MODIFIER_MOTION_NONE)
 end
@@ -3158,13 +3160,6 @@ function invoker_procast_start( eventSourceIndex, args )
   INV_METEOR_LANDED_TIME=0
   INV_EUL_DMG_TIME=0
 
---[[  INV_ALLOWED1={"invoker_emp","invoker_tornado"}
-  INV_ALLOWED2={"invoker_sun_strike","invoker_chaos_meteor","invoker_deafening_blast"}
-  INV_ALLOWED3={"invoker_tornado","invoker_chaos_meteor","invoker_deafening_blast"}
-  INV_ALLOWED4={"invoker_tornado","invoker_emp","invoker_ice_wall"}
-  INV_ALLOWED5={"invoker_tornado","invoker_emp","invoker_chaos_meteor","invoker_deafening_blast"}
-  INV_ALLOWED6={"invoker_tornado","invoker_ice_wall","invoker_chaos_meteor","invoker_deafening_blast"}--]]
-
   local player=PlayerResource:GetPlayer(args.PlayerID)
   local active_hero = player:GetAssignedHero()
   removeItems(active_hero)
@@ -4842,18 +4837,6 @@ function GameMode:OnNPCSpawned(keys)
       end
     })
   end
-  if INVOKER_TRAINING==1 then
-    -- local color=Vector(255,0,0)
-    -- local ztest=true
-    -- print(npc:GetName())
-    -- if npc:GetUnitName()~='npc_dota_thinker' and npc:GetUnitName()~="npc_dota_invoker_forged_spirit" then
-    --   DebugDrawCircle(npc:GetAbsOrigin(), color, 20, 20, ztest, 10)
-    --   INV_METEOR_POINT=npc:GetAbsOrigin()
-    -- end
-    
-
-    
-  end
   if REACTION_TRAINING==1 then
     if npc:GetUnitName()=="npc_dota_observer_wards" then
       local ward_info={keys.entindex,Time()}
@@ -6123,9 +6106,6 @@ function GameMode:ModifierGained(event)
         })
       end
     end
---[[    if event['name_const']=="modifier_teleporting" then modifier_invoker_tornado
-      event['duration']=2
-    end--]]
     if INV_INVOKE_MODE==1 then
       if event['name_const']=="modifier_invoker_alacrity" and event['entindex_parent_const']==event['entindex_caster_const'] then
         local eroha=EntIndexToHScript(event['entindex_caster_const'])
@@ -6902,12 +6882,8 @@ function GameMode:OnAbilityUsed(keys)
                         local dispDmg=math.floor(INV_TOTAL_DAMAGE)
                         CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='red',text='Bad! Meteor missed!',icon='invoker_chaos_meteor'})
                       else
---[[                        if INV_BURN_COUNT<max_burns-1 then
-                          CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='red',text='Bad! Small meteor damage: '..INV_BURN_COUNT..' Burn stacks.',icon='invoker_chaos_meteor'})
-                        else--]]
                           local dispDmg=math.floor(INV_TOTAL_DAMAGE)
                           CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='green',text='Good! DMG:'..dispDmg..'. Burn stacks:'..INV_BURN_COUNT,icon='invoker_chaos_meteor'})
---[[                        end--]]
                       end
                     else
                       CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='red',text='Bad! You forgot blast!',icon='invoker_deafening_blast'})
@@ -6959,12 +6935,8 @@ function GameMode:OnAbilityUsed(keys)
                         local dispDmg=math.floor(INV_TOTAL_DAMAGE)
                         CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='red',text='Bad! Meteor missed!',icon='invoker_chaos_meteor'})
                       else
-   --[[                     if INV_BURN_COUNT<max_burns-1 then
-                          CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='red',text='Bad! Small meteor damage: '..INV_BURN_COUNT..' Burn stacks.',icon='invoker_chaos_meteor'})
-                        else--]]
                           local dispDmg=math.floor(INV_TOTAL_DAMAGE)
                           CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='green',text='Good! DMG:'..dispDmg..'. Burn stacks:'..INV_BURN_COUNT,icon='invoker_chaos_meteor'})
---[[                        end--]]
                       end
                     else
                       CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='red',text='Bad! You forgot blast!',icon='invoker_deafening_blast'})
@@ -7021,12 +6993,8 @@ function GameMode:OnAbilityUsed(keys)
                         local dispDmg=math.floor(INV_TOTAL_DAMAGE)
                         CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='red',text='Bad! Meteor missed!',icon='invoker_chaos_meteor'})
                       else
---[[                        if INV_BURN_COUNT<max_burns-1 then
-                          CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='red',text='Bad! Small meteor damage: '..INV_BURN_COUNT..' Burn stacks.',icon='invoker_chaos_meteor'})
-                        else--]]
                           local dispDmg=math.floor(INV_TOTAL_DAMAGE)
                           CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='green',text='Good! DMG:'..dispDmg..'. Burn stacks:'..INV_BURN_COUNT,icon='invoker_chaos_meteor'})
---[[                        end--]]
                       end
                     else
                       CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='red',text='Bad! You forgot blast!',icon='invoker_deafening_blast'})
@@ -7078,12 +7046,8 @@ function GameMode:OnAbilityUsed(keys)
                         local dispDmg=math.floor(INV_TOTAL_DAMAGE)
                         CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='red',text='Bad! Meteor missed!',icon='invoker_chaos_meteor'})
                       else
---[[                        if INV_BURN_COUNT<max_burns-1 then
-                          CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='red',text='Bad! Small meteor damage: '..INV_BURN_COUNT..' Burn stacks.',icon='invoker_chaos_meteor'})
-                        else--]]
                           local dispDmg=math.floor(INV_TOTAL_DAMAGE)
                           CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='green',text='Good! DMG:'..dispDmg..'. Burn stacks:'..INV_BURN_COUNT,icon='invoker_chaos_meteor'})
---[[                        end--]]
                       end
                     else
                       CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='red',text='Bad! You forgot blast!',icon='invoker_deafening_blast'})
@@ -7134,12 +7098,8 @@ function GameMode:OnAbilityUsed(keys)
               local dispDmg=math.floor(INV_TOTAL_DAMAGE)
               CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='red',text='Bad! Meteor missed!',icon='invoker_chaos_meteor'})
             else
---[[              if INV_BURN_COUNT<max_burns-1 then
-                CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='red',text='Bad! Small meteor damage: '..INV_BURN_COUNT..' Burn stacks.',icon='invoker_chaos_meteor'})
-              else--]]
                 local dispDmg=math.floor(INV_TOTAL_DAMAGE)
                 CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='green',text='Good! DMG:'..dispDmg..'. Burn stacks:'..INV_BURN_COUNT,icon='invoker_chaos_meteor'})
---[[              end--]]
             end
           else
             CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='red',text='Bad! You forgot Blast.',icon='invoker_deafening_blast'})
@@ -7178,12 +7138,8 @@ function GameMode:OnAbilityUsed(keys)
                       local dispDmg=math.floor(INV_TOTAL_DAMAGE)
                       CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='red',text='Bad! Meteor missed!',icon='invoker_chaos_meteor'})
                     else
---[[                      if INV_BURN_COUNT<max_burns-1 then
-                        CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='red',text='Bad! Small meteor damage: '..INV_BURN_COUNT..' Burn stacks.',icon='invoker_chaos_meteor'})
-                      else--]]
                         local dispDmg=math.floor(INV_TOTAL_DAMAGE)
                         CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='green',text='Good! DMG:'..dispDmg..'. Burn stacks:'..INV_BURN_COUNT,icon='invoker_chaos_meteor'})
---[[                      end--]]
                     end
                   else
                     CustomGameEventManager:Send_ServerToAllClients("show_notification",{color='red',text='Bad! Blast missed!',icon='invoker_deafening_blast'})
@@ -7376,10 +7332,6 @@ function GameMode:OnEntityHurt(keys)
         addLHCreepToTable(entVictim)
         
       end
---[[      if entCause==SN_AI_SNIPER then
-        SN_AI_SNIPER:Stop()
-      end--]]
-
       if entVictim==SN_AI_SNIPER then
         --print(entCause:GetUnitName())
         if entCause:GetUnitName()=="npc_dota_creep_goodguys_melee" or entCause:GetUnitName()=="npc_dota_creep_goodguys_ranged" or entCause:GetUnitName()=="npc_dota_goodguys_tower1_mid" then
@@ -7389,8 +7341,6 @@ function GameMode:OnEntityHurt(keys)
     end
     if eulsGameState==1 then
       if entVictim==pizduk then
-        --[[local attackSkill=EntIndexToHScript(keys.entindex_inflictor)
-        print ('pizda ot:',attackSkill:GetAbilityName())--]]
         Timers:CreateTimer(FrameTime(), function()
           if not pizduk:IsNull() then
             pizduk:AddNewModifier(pizduk, nil, "modifier_treant_living_armor", {})

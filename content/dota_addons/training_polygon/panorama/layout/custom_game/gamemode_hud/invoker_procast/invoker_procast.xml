@@ -1,0 +1,68 @@
+<root>
+    <styles>
+        <include src="file://{resources}/styles/custom_game/gamemode_hud/invoker_procast/invoker_procast.css"/>
+        <include src="file://{resources}/styles/custom_game/fonts.css"/>
+    </styles>
+    <scripts>
+        <include src="file://{resources}/scripts/custom_game/gamemode_hud/invoker_procast/invoker_procast.js"/>
+    </scripts>
+    <Panel hittest="false" class="invoker_procast_Main">
+        <Button class="menu_button exit_button" onactivate="stopTraining()">
+            <Label class="menu_button_label" text="#trainingEnd"/>
+        </Button>
+
+        <Button id="ipShowSettings" class="IPShowSettings" onactivate="showProcastSettings()" tooltip="#invoker_procast_show_settings" style="visibility: collapse;">
+            <Panel class="IPSettingsEye" hittest="false"/>
+        </Button>
+
+        <Panel id="ipControls" class="IPControls">
+            <Panel class="IPComboHeader">
+                <Label id="ipComboName" class="IPComboName" text="Tornado + EMP"/>
+                <Button class="IPHideButton" onactivate="hideProcastSettings()" tooltip="#invoker_procast_hide_settings">
+                    <Panel class="IPSettingsEye" hittest="false"/>
+                </Button>
+            </Panel>
+
+            <Panel class="IPOrbs">
+                <Panel class="IPOrbControl">
+                    <DOTAAbilityImage class="IPOrbImage" abilityname="invoker_quas"/>
+                    <Button class="IPSmallButton" onactivate="changeProcastOrb('quas', -1)"><Label text="-"/></Button>
+                    <Label id="ipQuas" class="IPOrbValue" text="4"/>
+                    <Button class="IPSmallButton" onactivate="changeProcastOrb('quas', 1)"><Label text="+"/></Button>
+                </Panel>
+                <Panel class="IPOrbControl">
+                    <DOTAAbilityImage class="IPOrbImage" abilityname="invoker_wex"/>
+                    <Button class="IPSmallButton" onactivate="changeProcastOrb('wex', -1)"><Label text="-"/></Button>
+                    <Label id="ipWex" class="IPOrbValue" text="4"/>
+                    <Button class="IPSmallButton" onactivate="changeProcastOrb('wex', 1)"><Label text="+"/></Button>
+                </Panel>
+                <Panel class="IPOrbControl">
+                    <DOTAAbilityImage class="IPOrbImage" abilityname="invoker_exort"/>
+                    <Button class="IPSmallButton" onactivate="changeProcastOrb('exort', -1)"><Label text="-"/></Button>
+                    <Label id="ipExort" class="IPOrbValue" text="4"/>
+                    <Button class="IPSmallButton" onactivate="changeProcastOrb('exort', 1)"><Label text="+"/></Button>
+                </Panel>
+            </Panel>
+
+            <Panel class="IPStatusRow">
+                <Label class="IPStatusLabel" text="#invoker_procast_status_resistance"/>
+                <Button class="IPSmallButton" onactivate="changeProcastStatusResistance(-5)"><Label text="-"/></Button>
+                <Label id="ipStatusResistance" class="IPOrbValue IPStatusValue" text="0%"/>
+                <Button class="IPSmallButton" onactivate="changeProcastStatusResistance(5)"><Label text="+"/></Button>
+            </Panel>
+
+            <Panel class="IPButtonRow">
+                <Button class="IPButton" onactivate="resetProcast()"><Label text="#invoker_procast_reset_attempt"/></Button>
+                <Button class="IPButton" onactivate="nextProcastCombo()"><Label text="#invoker_procast_next_combo"/></Button>
+            </Panel>
+            <Button class="IPButton IPLevelAllButton" onactivate="levelAllProcastOrbs()"><Label text="#invoker_procast_level_all_orbs"/></Button>
+            <Label id="ipStats" class="IPStats" text=""/>
+        </Panel>
+
+        <Panel id="ipResults" class="IPResults" hittest="false" style="visibility: collapse;">
+            <Panel id="ipStepResults" class="IPStepResults"/>
+            <Panel id="ipDamageResults" class="IPDamageResults"/>
+            <Panel id="ipLandingResults" class="IPLandingResults"/>
+        </Panel>
+    </Panel>
+</root>

@@ -624,14 +624,7 @@
 									<Label text="+" class="comboText"/>
 									<DOTAAbilityImage class="comboSkill" abilityname="invoker_deafening_blast"/>
 								</Panel>
-								<!-- <Panel class="combosRow">
-									<RadioButton class="comboRadio" group="combos" id="combo_4" checked="false"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_tornado"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_emp"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_ice_wall"/>
-								</Panel> -->
+
 								<Panel class="combosRow">
 									<RadioButton class="comboRadio" group="combos" id="combo_4" checked="false"/>
 									<DOTAAbilityImage class="comboSkill" abilityname="invoker_tornado"/>
@@ -642,16 +635,7 @@
 									<Label text="+" class="comboText"/>
 									<DOTAAbilityImage class="comboSkill" abilityname="invoker_deafening_blast"/>
 								</Panel>
-								<!-- <Panel class="combosRow">
-									<RadioButton class="comboRadio" group="combos" id="combo_6" checked="false"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_tornado"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_ice_wall"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_chaos_meteor"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_deafening_blast"/>
-								</Panel> -->
+
 								<Panel class="combosRow">
 									<RadioButton class="comboRadio" group="combos" id="combo_5" checked="false"/>
 									<DOTAAbilityImage class="comboSkill" abilityname="invoker_tornado"/>
@@ -662,56 +646,7 @@
 									<Label text="+" class="comboText"/>
 									<DOTAAbilityImage class="comboSkill" abilityname="invoker_deafening_blast"/>
 								</Panel>
-								<!-- <Panel class="combosRow">
-									<RadioButton class="comboRadio" group="combos" id="combo_6" checked="false"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_tornado"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_chaos_meteor"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_deafening_blast"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboItem" abilityname="item_refresher"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_chaos_meteor"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_deafening_blast"/>
-								</Panel> -->
-								<!-- <Panel class="combosRow">
-									<RadioButton class="comboRadio" group="combos" id="combo_9" checked="false"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_tornado"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_emp"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_chaos_meteor"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_deafening_blast"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboItem" abilityname="item_refresher"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_chaos_meteor"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_deafening_blast"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_emp"/>
-								</Panel>
-								<Panel class="combosRow">
-									<RadioButton class="comboRadio" group="combos" id="combo_10" checked="false"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_tornado"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_sun_strike"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_chaos_meteor"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_deafening_blast"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboItem" abilityname="item_refresher"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_chaos_meteor"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_sun_strike"/>
-									<Label text="+" class="comboText"/>
-									<DOTAAbilityImage class="comboSkill" abilityname="invoker_deafening_blast"/>
-								</Panel> -->
+
 							</Panel>
 							<Button class="volvoButton" id="startTraining" onactivate="startProcastTraining(1);">
 								<Label text="#menuStart"/>

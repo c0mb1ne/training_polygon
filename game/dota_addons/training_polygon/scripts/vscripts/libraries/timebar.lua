@@ -40,6 +40,9 @@ function Timebar:PrepareDynamic(totalBarTime,zoneOffset,color,abilityname,ent1,e
         offset = offset --offset from hull sizes and projectile width
     })
 end
+function Timebar:PrepareDynamicTimeline(data)
+    CustomGameEventManager:Send_ServerToAllClients("timebar_prepare_dynamic_timeline", data)
+end
 function Timebar:PrepareDistance(totalBarDistance,ent1,ent2,zoneW,zoneOffset)
     --[[ print('timebar prepare dynamic') ]]
     CustomGameEventManager:Send_ServerToAllClients("timebar_prepare_distance", {
@@ -48,12 +51,13 @@ function Timebar:PrepareDistance(totalBarDistance,ent1,ent2,zoneW,zoneOffset)
         ent2 = ent2:entindex(),      
     })
 end
-function Timebar:AddSingleMark(totalBarTime,zoneOffset,color,abilityname)
+function Timebar:AddSingleMark(totalBarTime,zoneOffset,color,abilityname,rawOffset)
     CustomGameEventManager:Send_ServerToAllClients("timebar_add_single_mark", {
         totalBarTime = totalBarTime,
         zoneOffset = zoneOffset,
         color = color,
         abilityname = abilityname,
+        rawOffset = rawOffset,
     })
 end
 function Timebar:Show()

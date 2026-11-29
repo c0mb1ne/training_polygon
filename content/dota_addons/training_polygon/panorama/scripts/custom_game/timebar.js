@@ -234,6 +234,7 @@ function CheckAndFixOffscreenPosition() {
 } 
 
 function hideTimebar(){
+    StopDynamicTimeline();
     timebarContainer.style.visibility="collapse"
     $('#unHideTimebar').style.visibility="collapse"
 }
@@ -285,12 +286,13 @@ class timebarSingleMark{
     //add single mark
     //add dynamic single mark
     //marks have colors, 
-    constructor(totalTime,color,iconAbilityName){
+    constructor(totalTime,color,iconAbilityName,rawOffset){
         this.offsetTime=0;
         this.barTotalTime=totalTime;
         this.parentPanel=parentForMarks;
         this.iconParentPanel=parentForIcons;
         this.isDynamic=false;
+        this.rawOffset=rawOffset===true;
         this.markUpdater=null;
         this.markPanel=$.CreatePanel('Panel',this.parentPanel,"single_mark");
         this.markPanel.AddClass('SingleMarkLine');
@@ -306,7 +308,7 @@ class timebarSingleMark{
     }
     SetOffset(time){
         this.offsetTime=time;
-        var offset=((time+error)/this.barTotalTime)*100;
+        var offset=((time+(this.rawOffset ? 0 : error))/this.barTotalTime)*100;
         this.markPanel.style['margin-left']=offset+"%";
         var iconW=this.iconPanel;
         this.iconPanel.style['margin-left']=offset+"%";
@@ -341,7 +343,7 @@ class timebarSingleMark{
             distance=0;
         }
         var time=distance/this.speed;
-        var offset=((this.offsetTime-time+error)/this.barTotalTime)*100;
+        var offset=((this.offsetTime-time+(this.rawOffset ? 0 : error))/this.barTotalTime)*100;
         this.markPanel.style['margin-left']=offset+"%";
         this.iconPanel.style['margin-left']=offset+"%";
         /* $.Msg('time:',time); */
@@ -350,6 +352,77 @@ class timebarSingleMark{
         }
     }
 }
+
+class timebarDynamicTimeline{
+    constructor(data){
+        this.ent1=data.ent1;
+        this.ent2=data.ent2;
+        this.projectileOffset=data.projectileOffset || 0;
+        this.tail=data.tail || 0;
+        this.steps=[];
+        this.markEntries=[];
+        this.active=true;
+        this.updater=null;
+        this.fps=100;
+        for (var key in data.steps){
+            this.steps.push(data.steps[key]);
+        }
+        this.setupStep=null;
+        for (var i=0;i<this.steps.length;i++){
+            var step=this.steps[i];
+            var castMark=new timebarSingleMark(1,step.color,step.name,true);
+            marksTrashCan.push(castMark);
+            this.markEntries.push({mark:castMark,step:step,impact:false});
+            if (step.name===data.setupName){
+                this.setupStep=step;
+            }
+        }
+        this.UpdateDistance();
+    }
+    Evaluate(step,prefix,distance,projectileDistance){
+        return step[prefix+"Base"]+step[prefix+"Distance"]*distance+step[prefix+"Projectile"]*projectileDistance;
+    }
+    UpdateDistance(){
+        if (!this.active) return;
+        var pos1=Entities.GetAbsOrigin(this.ent1);
+        var pos2=Entities.GetAbsOrigin(this.ent2);
+        if (pos1 && pos2 && this.setupStep){
+            var dx=pos1[0]-pos2[0];
+            var dy=pos1[1]-pos2[1];
+            var distance=Math.sqrt(dx*dx+dy*dy);
+            var projectileDistance=Math.max(0,distance-this.projectileOffset);
+            var earliest=Infinity;
+            var castOffsets=[];
+            var impactOffsets=[];
+            for (var i=0;i<this.steps.length;i++){
+                var step=this.steps[i];
+                castOffsets[i]=this.Evaluate(step,"cast",distance,projectileDistance);
+                impactOffsets[i]=this.Evaluate(step,"impact",distance,projectileDistance);
+                earliest=Math.min(earliest,castOffsets[i]);
+            }
+            var setupIndex=this.steps.indexOf(this.setupStep);
+            var totalTime=impactOffsets[setupIndex]-earliest+this.tail;
+            textTimerController.SetTotalTime(totalTime);
+            dynamicBarController.SetTotalTime(totalTime);
+            for (var entryIndex=0;entryIndex<this.markEntries.length;entryIndex++){
+                var entry=this.markEntries[entryIndex];
+                var stepIndex=this.steps.indexOf(entry.step);
+                var rawOffset=entry.impact ? impactOffsets[stepIndex] : castOffsets[stepIndex];
+                entry.mark.barTotalTime=totalTime;
+                entry.mark.SetOffset(rawOffset-earliest);
+            }
+        }
+        this.updater=$.Schedule(1.0/this.fps,this.UpdateDistance.bind(this));
+    }
+    Stop(){
+        this.active=false;
+        if (this.updater!==null){
+            $.CancelScheduled(this.updater);
+            this.updater=null;
+        }
+    }
+}
+
 //class for controlling text timer:
 class timebarTimer {
     constructor() {
@@ -561,9 +634,29 @@ class timebarDynamicBar{
 }
 var dynamicBarController=new timebarDynamicBar();
 var textTimerController=new timebarTimer();
+var dynamicTimelineController=null;
 /* var testMark=new timebarSingleMark(2.0,"#a100e0","invoker_emp");
 testMark.SetOffset(0.5) */
 
+function StopDynamicTimeline(){
+    if (dynamicTimelineController){
+        dynamicTimelineController.Stop();
+        dynamicTimelineController=null;
+    }
+}
+function ClearTimebarMarks(){
+    StopDynamicTimeline();
+    marksTrashCan.forEach((item,index) => {
+        item.RemoveSelf();
+    });
+    marksTrashCan=[];
+}
+function PrepareDynamicTimeline(data){
+    dynamicBarController.StopAnimation();
+    ClearTimebarMarks();
+    dynamicBarController.SetMode("time");
+    dynamicTimelineController=new timebarDynamicTimeline(data);
+}
 function PrepareTimebarDynamic(data){
     $.Msg(JSON.stringify(data));
     var totalBarTime=data.totalBarTime;
@@ -575,10 +668,7 @@ function PrepareTimebarDynamic(data){
     var speed=data.speed;
     var offset=data.offset;
     dynamicBarController.StopAnimation();
-    marksTrashCan.forEach((item,index) => {
-        item.RemoveSelf();
-    });
-    marksTrashCan=[];
+    ClearTimebarMarks();
     textTimerController.SetTotalTime(totalBarTime);
     dynamicBarController.SetMode("time");
     dynamicBarController.SetTotalTime(totalBarTime);
@@ -591,27 +681,20 @@ function PrepareTimebarDynamic(data){
 function PrepareTimebarDistance(data){
     $.Msg(JSON.stringify(data));
     dynamicBarController.StopAnimation();
-    marksTrashCan.forEach((item,index) => {
-        item.RemoveSelf();
-    });
-    marksTrashCan=[];
-    dynamicBarController.StopAnimation();
+    ClearTimebarMarks();
     dynamicBarController.SetMode("distance");
     dynamicBarController.SetTotalDistance(data.totalBarDistance);
     dynamicBarController.SetTimebarDistanceTargets(data.ent1,data.ent2);
 }
 function TimebarAddSingleMark(data){
-    var singleMark=new timebarSingleMark(data.totalBarTime,data.color,data.abilityname);
+    var singleMark=new timebarSingleMark(data.totalBarTime,data.color,data.abilityname,data.rawOffset);
     marksTrashCan.push(singleMark);
     singleMark.SetOffset(data.zoneOffset);
 }
 function TimebarPrepareZone(data){
     $.Msg(JSON.stringify(data));
     dynamicBarController.StopAnimation();
-    marksTrashCan.forEach((item,index) => {
-        item.RemoveSelf();
-    });
-    marksTrashCan=[];
+    ClearTimebarMarks();
     var totalBarTime=data.totalBarTime;
     var zoneOffset=data.zoneOffset;
     if (zoneOffset<0){
@@ -630,10 +713,7 @@ function TimebarPrepareZone(data){
 
 function TimebarPrepareSingleMark(data){
     dynamicBarController.StopAnimation();
-    marksTrashCan.forEach((item,index) => {
-        item.RemoveSelf();
-    });
-    marksTrashCan=[];
+    ClearTimebarMarks();
     var totalBarTime=data.totalBarTime;
     var zoneOffset=data.zoneOffset;
     var color=data.color;
@@ -650,7 +730,7 @@ function TimebarPrepareSingleMark(data){
     dynamicBarController.SetMode("time");
     dynamicBarController.SetTotalTime(totalBarTime);
     /* dynamicBarController.TriggerSoundOnTime(zoneOffset); */
-    var singleMark=new timebarSingleMark(totalBarTime,color,abilityname);
+    var singleMark=new timebarSingleMark(totalBarTime,color,abilityname,data.rawOffset);
     marksTrashCan.push(singleMark);
     singleMark.SetOffset(zoneOffset);
 }
@@ -707,6 +787,7 @@ function animTest(){
 }
 GameEvents.Subscribe("timebar_prepare_distance", PrepareTimebarDistance);
 GameEvents.Subscribe("timebar_prepare_dynamic", PrepareTimebarDynamic);
+GameEvents.Subscribe("timebar_prepare_dynamic_timeline", PrepareDynamicTimeline);
 GameEvents.Subscribe("timebar_reset_lines", ResetLines);
 GameEvents.Subscribe("timebar_blue_line", SetBlueLine);
 GameEvents.Subscribe("timebar_player_action", PlayerAction);

@@ -1,0 +1,323 @@
+.invoker_procast_Main {
+    width: 100%;
+    height: 100%;
+}
+
+.menu_button {
+    flow-children: down;
+    horizontal-align: center;
+    vertical-align: center;
+    margin: 2px;
+    width: 144px;
+    height: 144px;
+    background-image: url("file://{images}/custom_game/noise.png");
+    background-color: gradient(linear, 0% 0%, 0% 100%, from(#101115), color-stop(0.00156, #101115), to(#0E0F11));
+    border: 1px solid #212121;
+    box-shadow: #000000 0px 0px 12px;
+    transition-property: border, background-color, box-shadow;
+    transition-duration: 0.20s;
+    transition-timing-function: ease-in-out;
+}
+
+.menu_button:enabled:hover {
+    border: 1px solid #ADD9E6;
+}
+
+.menu_button:active {
+    sound: "ui_generic_button_click";
+    border: 1px solid #212121;
+    background-color: gradient(linear, 0% 0%, 0% 100%, from(#FFFFFF), color-stop(0.00156, #FFFFFF), to(#8EBDCB));
+    box-shadow: #5FA5BA26 0px 0px 18px 0px;
+}
+
+.menu_button_label {
+    width: 100%;
+    font-size: 18px;
+    horizontal-align: center;
+    vertical-align: middle;
+    text-align: center;
+    text-transform: uppercase;
+    text-overflow: clip;
+    font-family: titleFont;
+    font-weight: semi-bold;
+    color: #C1E1EB;
+}
+
+.menu_button:active Label {
+    color: #1D1E21;
+}
+
+.exit_button {
+    vertical-align: top;
+    horizontal-align: left;
+    margin-top: 12%;
+    margin-left: 1%;
+    width: 150px;
+    height: 50px;
+}
+
+.IPControls {
+    flow-children: down;
+    width: 320px;
+    padding: 8px;
+    vertical-align: top;
+    horizontal-align: left;
+    margin-top: 175px;
+    margin-left: 20px;
+    background-color: #0b1014e6;
+    border: 1px solid #30434e;
+    box-shadow: #00000088 0px 4px 12px;
+}
+
+.IPComboHeader {
+    flow-children: right;
+    width: 100%;
+    min-height: 28px;
+    margin-bottom: 5px;
+}
+
+.IPComboName {
+    width: 272px;
+    vertical-align: middle;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.IPHideButton,
+.IPShowSettings {
+    width: 26px;
+    height: 26px;
+    background-color: #1d2b32;
+    border: 1px solid #415761;
+}
+
+.IPHideButton:hover,
+.IPShowSettings:hover {
+    background-color: #36515e;
+    border-color: #9cdbee;
+}
+
+.IPShowSettings {
+    vertical-align: top;
+    horizontal-align: left;
+    margin-top: 175px;
+    margin-left: 20px;
+}
+
+.IPSettingsEye {
+    width: 18px;
+    height: 18px;
+    horizontal-align: center;
+    vertical-align: middle;
+    opacity-mask: url("s2r://panorama/images/control_icons/eye_png.vtex");
+    background-color: #b7c5cb;
+}
+
+.IPHideButton:hover .IPSettingsEye,
+.IPShowSettings:hover .IPSettingsEye {
+    background-color: #ffffff;
+}
+
+.IPOrbs {
+    flow-children: right;
+    width: 100%;
+}
+
+.IPOrbControl {
+    flow-children: right;
+    width: 100px;
+    height: 28px;
+}
+
+.IPOrbImage {
+    width: 24px;
+    height: 24px;
+    margin: 2px 2px 0px 0px;
+}
+
+.IPSmallButton {
+    width: 24px;
+    height: 26px;
+    background-color: #1d2b32;
+    border: 1px solid #415761;
+}
+
+.IPSmallButton:hover {
+    background-color: #36515e;
+}
+
+.IPSmallButton Label {
+    horizontal-align: center;
+    vertical-align: middle;
+    color: #ffffff;
+}
+
+.IPOrbValue {
+    width: 24px;
+    text-align: center;
+    vertical-align: middle;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.IPStatusRow {
+    flow-children: right;
+    width: 100%;
+    height: 30px;
+    margin-top: 5px;
+}
+
+.IPStatusLabel {
+    width: 206px;
+    vertical-align: middle;
+    color: #d5e2e8;
+    font-size: 13px;
+}
+
+.IPStatusValue {
+    width: 46px;
+}
+
+.IPButtonRow {
+    flow-children: right;
+    margin-top: 6px;
+}
+
+.IPButton {
+    width: 148px;
+    height: 30px;
+    margin-right: 6px;
+    padding: 0px 5px;
+    background-color: #1d2b32;
+    border: 1px solid #415761;
+}
+
+.IPButton:hover {
+    border-color: #9cdbee;
+    background-color: #36515e;
+}
+
+.IPButton Label {
+    horizontal-align: center;
+    vertical-align: middle;
+    color: #e1edf1;
+    font-size: 13px;
+    text-align: center;
+}
+
+.IPLevelAllButton {
+    width: 100%;
+    margin-top: 6px;
+    margin-right: 0px;
+}
+
+.IPStats {
+    margin-top: 7px;
+    horizontal-align: center;
+    color: #b7c5cb;
+    font-size: 13px;
+}
+
+.IPResults {
+    flow-children: down;
+    width: 430px;
+    padding: 12px;
+    horizontal-align: right;
+    vertical-align: bottom;
+    margin-right: 25px;
+    margin-bottom: 80px;
+    background-color: #0b1014e6;
+    border: 1px solid #30434e;
+}
+
+.IPResults.Updated {
+    animation-name: IPReportUpdated;
+    animation-duration: 0.4s;
+}
+
+@keyframes 'IPReportUpdated' {
+    0% {
+        opacity: 0.35;
+        pre-transform-scale2d: 0.97;
+    }
+    55% {
+        opacity: 1;
+        pre-transform-scale2d: 1.025;
+    }
+    100% {
+        opacity: 1;
+        pre-transform-scale2d: 1;
+    }
+}
+
+.IPStepResults,
+.IPDamageResults,
+.IPLandingResults {
+    flow-children: down;
+    width: 100%;
+}
+
+.IPStepResult {
+    flow-children: right;
+    width: 100%;
+    height: 34px;
+    margin-bottom: 2px;
+    background-color: #1a2227;
+    border-left: 3px solid #bf5a54;
+}
+
+.IPStepResult.Good {
+    border-left-color: #55c77b;
+}
+
+.IPResultIcon {
+    width: 28px;
+    height: 28px;
+    margin: 2px 5px 0px 3px;
+}
+
+.IPResultName {
+    width: 83px;
+    vertical-align: middle;
+    color: #e2e9ec;
+    font-size: 13px;
+}
+
+.IPResultValue {
+    width: 145px;
+    vertical-align: middle;
+    color: #bcc9cf;
+    font-size: 13px;
+}
+
+.IPResultName.Good,
+.IPResultValue.Good,
+.IPGapLabel.Good {
+    color: #70e89a;
+}
+
+.IPResultName.Bad,
+.IPResultValue.Bad,
+.IPGapLabel.Bad {
+    color: #ff8077;
+}
+
+.IPDamageResults {
+    margin-top: 8px;
+    border-top: 1px solid #30434e;
+    padding-top: 6px;
+}
+
+.IPDamageLabel {
+    color: #e1edf1;
+    font-size: 14px;
+}
+
+.IPLandingResults {
+    margin-top: 7px;
+}
+
+.IPGapLabel {
+    color: #9fb4be;
+    font-size: 13px;
+}

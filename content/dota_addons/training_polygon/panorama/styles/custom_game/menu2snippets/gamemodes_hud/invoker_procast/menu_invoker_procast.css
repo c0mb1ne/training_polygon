@@ -1,0 +1,50 @@
+.invoker_procast_Main {
+    width: 100%;
+    height: 100%;
+}
+
+.IPMenuDescription {
+    width: 850px;
+    margin-bottom: 12px;
+    color: #b8c5cc;
+    font-size: 16px;
+}
+
+.IPComboList {
+    flow-children: down;
+    margin-bottom: 10px;
+}
+
+.IPComboChoice {
+    flow-children: right;
+    width: fit-children;
+    height: 48px;
+    margin: 3px 0px;
+    padding: 4px 10px 4px 4px;
+    background-color: #11171bcc;
+    border: 1px solid #28363e;
+}
+
+.IPComboChoice:hover {
+    border-color: #8ebdcb;
+    background-color: #1c292f;
+}
+
+.IPComboChoice:selected {
+    border-color: #9cdbee;
+    background-color: #263942;
+}
+
+.IPComboAbility {
+    width: 38px;
+    height: 38px;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+.IPComboLabel {
+    margin-left: 8px;
+    vertical-align: middle;
+    color: #d5e2e8;
+    font-size: 15px;
+}
