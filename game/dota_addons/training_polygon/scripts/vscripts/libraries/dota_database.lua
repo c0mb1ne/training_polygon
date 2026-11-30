@@ -23,12 +23,56 @@ function DotaDB:Init()
   CustomGameEventManager:RegisterListener("dotadb_get_hero_list", function(_, event)
     DotaDB:HeroListForPanorama()
   end)
+  CustomGameEventManager:RegisterListener("dotadb_get_hero_list_by_hull", function(_, event)
+    DotaDB:HeroListByHullForPanorama()
+  end)
   print("DotaDB inited")
 end
 
 function DotaDB:HeroListForPanorama(args)
   local heroList=self:GetAllHeroes()
   CustomGameEventManager:Send_ServerToAllClients("dotadb_get_hero_list_answer",{hero_list=heroList})
+end
+
+function DotaDB:HeroListByHullForPanorama()
+  local heroList=self:GetHeroListSortedByHull()
+  CustomGameEventManager:Send_ServerToAllClients("dotadb_get_hero_list_by_hull_answer",{hero_list=heroList})
+end
+
+-- Compact pickers can group by collision hull first, then by turning speed.
+-- BoundsHullName is a KV string, not a Lua global. These are the hull sizes
+-- used by heroes; unknown/missing values use the standard hero hull.
+-- MovementTurnRate is omitted for many heroes; Dota's default for them is 0.6.
+function DotaDB:GetHeroListSortedByHull()
+  local hullSizes={
+    DOTA_HULL_SIZE_SMALL=18,
+    DOTA_HULL_SIZE_HERO=27
+  }
+
+  local heroList={}
+  for _,heroName in ipairs(self:GetAllHeroes()) do
+    local heroKV=self:GetHeroKV(heroName)
+    local hullName=heroKV["BoundsHullName"] or "DOTA_HULL_SIZE_HERO"
+    local hullSize=hullSizes[hullName] or hullSizes.DOTA_HULL_SIZE_HERO
+    local turnRate=tonumber(heroKV["MovementTurnRate"]) or 0.6
+    table.insert(heroList,{
+      hero_name=heroName,
+      hull_name=hullName,
+      hull_size=hullSize,
+      turn_rate=turnRate
+    })
+  end
+
+  table.sort(heroList,function(a,b)
+    if a.hull_size~=b.hull_size then
+      return a.hull_size<b.hull_size
+    end
+    if a.turn_rate~=b.turn_rate then
+      return a.turn_rate<b.turn_rate
+    end
+    return a.hero_name<b.hero_name
+  end)
+  return heroList
 end
 
 function DotaDB:GetAbilityKV(abilityName)

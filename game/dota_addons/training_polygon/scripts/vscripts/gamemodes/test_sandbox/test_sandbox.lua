@@ -13,7 +13,7 @@ function test_sandbox:Init()
     self.playerHero = nil -- Reference to the player's hero
     self.trainingPlaceDefault = Vector(0, 0, 128) -- TODO: set real training location
     self.trainingPlace = self.trainingPlaceDefault
-    self.heroName="npc_dota_hero_ringmaster"
+    self.heroName="npc_dota_hero_muerta"
     -- TODO: define self.spellTable / self.unitTable / self.modifierTable etc. here,
     -- following the pattern used in dodge.lua / timing.lua if this mode needs one
 
@@ -75,58 +75,9 @@ function test_sandbox:StartGame(args)
     local old_hero=self.Player:GetAssignedHero()
     local new_hero=self.heroName
     self.playerHero=replaceHero(old_hero,new_hero)
-    self.playerHero:SwapAbilities("ringmaster_empty_souvenir", "ringmaster_funhouse_mirror", false, true)
-    local ability=self.playerHero:FindAbilityByName("ringmaster_funhouse_mirror")
-    ability:SetCurrentAbilityCharges(99)
-    --[[ local modifier=self.playerHero:FindModifierByName("modifier_ringmaster_dark_carnival_souvenirs")
-    modifier:SetStackCount(1) ]]
-    DebugPanelShow()
-    local abilCount=self.playerHero:GetAbilityCount()
-    DebugVar("abilCount",abilCount)
-    --[[ Timers:CreateTimer(0,function()
-        for i=0,abilCount-1,1 do
-            local ability=self.playerHero:GetAbilityByIndex(i)
-            if ability~=nil then
-                DebugVar(i,ability:GetAbilityName())
-            end
-        end
-        return FrameTime()
-    end) ]]
-    -- precache "particles/ui_mouseactions/bounding_area_view.vpcf" in your addon first!
-    -- c1 -> c2 -> c3 -> c4 -> back to c1 forms a closed loop around the perimeter
-    local function DrawSpawnBox(c1, c2, c3, c4)  -- 4 corner Vectors, in order
-        local fx = ParticleManager:CreateParticle(
-            "particles/ui_mouseactions/bounding_area_view.vpcf",
-            PATTACH_WORLDORIGIN, nil)
-
-        ParticleManager:SetParticleControl(fx, 0, c1)
-        ParticleManager:SetParticleControl(fx, 1, c2)
-        ParticleManager:SetParticleControl(fx, 2, c3)
-        ParticleManager:SetParticleControl(fx, 3, c4)
-
-        ParticleManager:SetParticleControl(fx, 15, Vector(75,0,130))  -- color (RGB)
-        ParticleManager:SetParticleControl(fx, 16, Vector(1, 0, 0))      -- color scale (x)
-    end
-    --[[ local vec1=Vector(1396.9956054688,-372.26477050781,128)
-    local vec2=Vector(-1404.6982421875,685.05108642578,0) ]]
-    local vec1=Vector(1396.9956054688,-372.26477050781,128)
-    local vec2=Vector(-1404.6982421875,685.05108642578,128)
-    -- c1 -> c2 -> c3 -> c4 -> back to c1 forms a closed loop around the perimeter
-    local c1 = vec1
-    local c2 = Vector(vec1.x, vec2.y, vec1.z)
-    local c3 = vec2
-    local c4 = Vector(vec2.x, vec1.y, vec2.z)
-    DrawSpawnBox(c1, c2, c3, c4)
-    --[[ local particleFX = ParticleManager:CreateParticle("particles/ground_line.vpcf", PATTACH_WORLDORIGIN, nil)
-    ParticleManager:SetParticleControl(particleFX, 0, vec1)
-    ParticleManager:SetParticleControl(particleFX, 1, vec2)
-    ParticleManager:SetParticleControl(particleFX, 4, Vector(0.2,0,0)) ]]
-    --[[ local modifier=self.playerHero:FindModifierByName("modifier_ringmaster_dark_carnival_souvenirs")
-    Timers:CreateTimer(5,function()
-        local stacks=self.playerHero:GetModifierStackCount("modifier_ringmaster_dark_carnival_souvenirs",self.playerHero)
-        print('stacks:',stacks)
-        return 5
-    end) ]]
+    local deadshot=self.playerHero:FindAbilityByName("muerta_dead_shot")
+    deadshot:SetLevel(4)
+    
 end
 
 function test_sandbox:OnNPCSpawned(keys)
@@ -140,10 +91,14 @@ end
 
 function test_sandbox:ModifierGained(event)
     -- TODO: react to modifiers being applied (e.g. track dodge/invuln windows)
-    debugModifier(event)
+    --[[ debugModifier(event) ]]
     return true
 end
-
+function test_sandbox:OrderFilter(event)
+    print("time:",Time())
+    DeepPrintTable(event)
+    return true
+end
 function test_sandbox:DamageFilter(event)
     --return false to prevent specific damage instances, true to allow
     --event.damagetype_const        damage type

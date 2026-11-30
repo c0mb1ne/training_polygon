@@ -563,7 +563,7 @@ var soundSettings = null;
 var soundSettingsContainer = $('#soundSettingsContainer');
 if (soundSettingsContainer) {
     soundSettings = CreateSoundSettings(soundSettingsContainer, {
-        scope: 'timing',
+        scope: 'aim_compet',
         onChange: function (type, soundId, scope) {}
     });
 }

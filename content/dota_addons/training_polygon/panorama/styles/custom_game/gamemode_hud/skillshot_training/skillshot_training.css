@@ -1,64 +1,367 @@
-.skillshot_training_Main{
+.skillshot_training_Main {
     width: 100%;
     height: 100%;
 }
-.menu_button{
-	flow-children: down;
-	horizontal-align: center;
-	vertical-align: center;
-	margin: 2px;
-	width: 144px;
-	height: 144px;
-	background-image: url( "file://{images}/custom_game/noise.png");
-	background-color: gradient( linear, 0% 0%, 0% 100%, from( #101115 ), color-stop( 0.00156, #101115), to( #0E0F11 ) );
-	border: 1px solid #212121;
-	box-shadow: #000000 0px 0px 12px;
-	transition-property: border, background-color, box-shadow;
-	transition-duration: 0.20s;
-	transition-timing-function: ease-in-out;
+
+.menu_button {
+    flow-children: down;
+    horizontal-align: center;
+    vertical-align: center;
+    margin: 2px;
+    width: 144px;
+    height: 144px;
+    background-image: url("file://{images}/custom_game/noise.png");
+    background-color: gradient(linear, 0% 0%, 0% 100%, from(#101115), color-stop(0.00156, #101115), to(#0e0f11));
+    border: 1px solid #212121;
+    box-shadow: #000000 0px 0px 12px;
+    transition-property: border, background-color, box-shadow;
+    transition-duration: 0.2s;
 }
-.menu_button:enabled:hover{
-	border: 1px solid #ADD9E6; 
+
+.menu_button:enabled:hover {
+    border: 1px solid #add9e6;
 }
-.menu_button:enabled:selected{
-	sound: "ui_generic_button_click";
-	border: 1px solid #212121;
-	background-color: gradient( linear, 0% 0%, 0% 100%, from( #FFFFFF ), color-stop( 0.00156, #FFFFFF), to( #8EBDCB ) );
-	box-shadow: #5FA5BA26 0px 0px 18px 0px;
+
+.menu_button:active {
+    sound: "ui_generic_button_click";
+    background-color: #8ebdcb;
 }
-.menu_button:active{
-	sound: "ui_generic_button_click";
-	border: 1px solid #212121;
-	background-color: gradient( linear, 0% 0%, 0% 100%, from( #FFFFFF ), color-stop( 0.00156, #FFFFFF), to( #8EBDCB ) );
-	box-shadow: #5FA5BA26 0px 0px 18px 0px;
+
+.menu_button_label {
+    width: 100%;
+    color: #c1e1eb;
+    font-size: 18px;
+    horizontal-align: center;
+    vertical-align: middle;
+    text-align: center;
+    text-transform: uppercase;
+    font-family: titleFont;
+    font-weight: semi-bold;
 }
-.menu_button_label{
-	width: 100%;
-	/*color: #b8d6df;*/
-	font-size: 18px;
-	horizontal-align: center;
-	vertical-align: middle;
-	text-align: center;
-	text-transform: uppercase;
-	text-overflow: clip;
-	font-family: titleFont;
-	font-weight: semi-bold; 
-	color: gradient( linear, 10% 120%, 0% 0%, from( #9CDBEE ), color-stop( 0.12, #B4D4DE ), color-stop( 0.31, #C1E1EB ), color-stop( 0.4, #CBE8F1 ), color-stop( 0.52, #BCDCE6 ), color-stop( 0.52, #A8D0DC ), color-stop( 0.79, #D0E5EB ), to( #FFFFFF ) );
-	transition-property: text-shadow, color;
-	transition-duration: 0.2s;
-/*	text-shadow: 0px 0px 10px 5.0 gradient( radial, 50% 50%, 0% 0%, 10% 10%, from( #000000 ), to( #000000 ) );*/
+
+.menu_button:active Label {
+    color: #1d1e21;
 }
-.menu_button:selected Label{
-	color: #1D1E21;
-}
-.menu_button:active Label{
-	color: #1D1E21;
-}
-.exit_button{
+
+.exit_button {
     vertical-align: top;
     horizontal-align: left;
     margin-top: 12%;
     margin-left: 1%;
     width: 150px;
     height: 50px;
+}
+
+.additionalSettings {
+    padding: 12px;
+    flow-children: down;
+    margin-top: 190px;
+    margin-left: 1%;
+    width: 390px;
+    max-height: 68%;
+    overflow: squish scroll;
+    background-image: url("file://{images}/custom_game/noise.png");
+    background-color: gradient(linear, 0% 0%, 0% 100%, from(#101115f2), color-stop(0.00156, #101115f2), to(#0e0f11f2));
+    border: 1px solid #293238;
+    box-shadow: #000000 0px 0px 12px;
+}
+
+.SkillshotSettingsColumn {
+    width: 100%;
+    flow-children: down;
+}
+
+.settingLabel {
+    text-align: center;
+    width: 100%;
+    margin-top: 5px;
+    color: white;
+    font-size: 16px;
+}
+
+.Control {
+    vertical-align: center;
+    horizontal-align: center;
+}
+
+.padding {
+    margin-top: 12px;
+}
+
+.radioRow {
+    flow-children: right;
+    horizontal-align: center;
+}
+
+.HideButton {
+    width: 20px;
+    height: 20px;
+    opacity-mask: url("s2r://panorama/images/control_icons/eye_png.vtex");
+    opacity-mask-scale: 110%;
+    vertical-align: top;
+    horizontal-align: right;
+    margin-right: 3px;
+    margin-top: 3px;
+    background-color: #5a5a5a;
+}
+
+.HideButton:hover {
+    background-color: #ffffff;
+}
+
+.ShowSettings {
+    margin: 2px;
+    width: 54px;
+    height: 54px;
+    background-image: url("file://{images}/custom_game/noise.png");
+    background-color: #101115;
+    border: 1px solid #212121;
+    box-shadow: #000000 0px 0px 12px;
+}
+
+.ShowSettings:hover {
+    border: 1px solid #add9e6;
+}
+
+#unHideSettings {
+    horizontal-align: right;
+    margin-top: 5px;
+    margin-right: 360px;
+}
+
+.ShowIcon {
+    width: 60%;
+    height: 60%;
+    opacity-mask: url("file://{images}/custom_game/settings2.png");
+    opacity-mask-scale: 100%;
+    vertical-align: center;
+    horizontal-align: center;
+    background-color: #b4d4de;
+}
+
+.SkillshotSideButton {
+    horizontal-align: center;
+    padding: 8px 16px;
+    border: 1px solid #35444c;
+    background-color: #182229;
+}
+
+.SkillshotSideButton:hover {
+    border: 1px solid #add9e6;
+    background-color: #263c45;
+}
+
+.SkillshotSideButton Label {
+    color: #d7e7ec;
+    font-size: 15px;
+    horizontal-align: center;
+}
+
+.SkillshotPoolSummary {
+    width: 100%;
+    flow-children: right;
+    margin-top: 6px;
+}
+
+.SkillshotSelectedHeroes {
+    width: 275px;
+    min-height: 36px;
+    flow-children: right-wrap;
+}
+
+.SkillshotSelectedHero {
+    width: 32px;
+    height: 32px;
+    margin: 2px;
+    padding: 1px;
+    border: 1px solid #35444c;
+    background-color: #172027;
+}
+
+.SkillshotPoolEmpty {
+    width: 100%;
+    height: 34px;
+    vertical-align: center;
+    color: #8799a1;
+    font-size: 12px;
+}
+
+.SkillshotChangePoolButton {
+    width: 68px;
+    height: 28px;
+    margin-left: 6px;
+    vertical-align: center;
+    border: 1px solid #35444c;
+    background-color: #182229;
+}
+
+.SkillshotChangePoolButton:hover {
+    border: 1px solid #add9e6;
+    background-color: #263c45;
+}
+
+.SkillshotChangePoolButton Label {
+    color: #d7e7ec;
+    font-size: 13px;
+    horizontal-align: center;
+    vertical-align: center;
+}
+
+.SkillshotPoolPopupLayer {
+    width: 100%;
+    height: 100%;
+    visibility: collapse;
+}
+
+.SkillshotPoolPopupBackdrop {
+    width: 100%;
+    height: 100%;
+    padding: 0px;
+    border: 0px solid #000000;
+    background-color: #00000088;
+    box-shadow: none;
+}
+
+.SkillshotPoolPopup {
+    width: 720px;
+    max-height: 78%;
+    horizontal-align: center;
+    vertical-align: center;
+    padding: 16px;
+    flow-children: down;
+    background-image: url("file://{images}/custom_game/noise.png");
+    background-color: gradient(linear, 0% 0%, 0% 100%, from(#101115fa), color-stop(0.00156, #101115fa), to(#0e0f11fa));
+    border: 1px solid #4a626d;
+    box-shadow: #000000 0px 0px 24px;
+}
+
+.SkillshotPoolPopupHeader {
+    width: 100%;
+    flow-children: right;
+}
+
+.SkillshotPoolPopupTitle {
+    width: 90%;
+    color: #d7e7ec;
+    font-family: titleFont;
+    font-size: 22px;
+    text-transform: uppercase;
+}
+
+.SkillshotPoolPopupClose {
+    width: 28px;
+    height: 28px;
+    horizontal-align: right;
+    border: 1px solid #35444c;
+    background-color: #182229;
+}
+
+.SkillshotPoolPopupClose:hover {
+    border: 1px solid #add9e6;
+    background-color: #263c45;
+}
+
+.SkillshotPoolPopupClose Label {
+    width: 100%;
+    color: #d7e7ec;
+    font-size: 22px;
+    text-align: center;
+    vertical-align: center;
+}
+
+.SkillshotPoolHint {
+    color: #8799a1;
+    font-size: 12px;
+    text-align: center;
+    margin: 3px 0 8px;
+}
+
+.SkillshotHeroPool {
+    width: 100%;
+    max-height: 600px;
+    flow-children: down;
+    overflow: squish scroll;
+}
+
+.SkillshotPoolGroupHeader {
+    color: #9fc2cd;
+    font-size: 12px;
+    margin-top: 8px;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+}
+
+.SkillshotPoolGroup {
+    width: 100%;
+    flow-children: right-wrap;
+}
+
+.SkillshotHeroButton {
+    width: 38px;
+    height: 38px;
+    margin: 2px;
+    padding: 2px;
+    border: 1px solid #35444c;
+    background-color: #172027;
+    saturation: 1;
+    transition-property: border, background-color, saturation, opacity;
+    transition-duration: 0.15s;
+}
+
+.SkillshotHeroButton:hover {
+    border: 1px solid #add9e6;
+}
+
+.SkillshotHeroDisabled {
+    saturation: 0;
+    opacity: 0.45;
+}
+
+.SkillshotHeroEnabled {
+    border: 1px solid #8ebdcb;
+    background-color: #2c4852;
+    box-shadow: #5fa5ba33 0px 0px 6px;
+}
+
+.SkillshotHeroImage {
+    width: 100%;
+    height: 100%;
+}
+
+.SkillshotHeroLoadingIcon {
+    width: 18px;
+    height: 18px;
+    horizontal-align: right;
+    vertical-align: bottom;
+    opacity-mask: url("s2r://panorama/images/control_icons/24px/refresh.vsvg");
+    background-color: #ffffff;
+    visibility: collapse;
+    animation-name: skillshotLoadingSpin;
+    animation-duration: 0.8s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+.SkillshotHeroLoading .SkillshotHeroLoadingIcon {
+    visibility: visible;
+}
+
+.attentionAnimation {
+    animation-name: attentionPlease;
+    animation-duration: 1.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: 1;
+}
+
+@keyframes 'skillshotLoadingSpin' {
+    0% { transform: rotateZ(0deg); }
+    100% { transform: rotateZ(360deg); }
+}
+
+@keyframes 'attentionPlease' {
+    0% { brightness: 1; }
+    25% { brightness: 3; }
+    50% { brightness: 1; }
+    75% { brightness: 3; }
+    100% { brightness: 1; }
 }

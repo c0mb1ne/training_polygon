@@ -1,5 +1,6 @@
 <root>
     <styles>
+        <include src="file://{resources}/styles/custom_game/mainmenu_v2.css" />
         <include src="file://{resources}/styles/custom_game/gamemode_hud/skillshot_training/skillshot_training.css" />
         <include src="file://{resources}/styles/custom_game/fonts.css" />
     </styles>
@@ -8,7 +9,90 @@
     </scripts>
     <Panel hittest="false" class="skillshot_training_Main">
         <Button class="menu_button exit_button" id="menu_play" onactivate="stopTraining()">
-            <Label class="menu_button_label" text="#trainingEnd"/>
+            <Label class="menu_button_label" text="#trainingEnd" />
         </Button>
+        <Button class="ShowSettings" id="unHideSettings" onactivate="skillshotShowSettings()">
+            <Panel class="ShowIcon" />
+        </Button>
+        <Panel class="additionalSettings" id="additionalSettings" hittest="true">
+            <Button class="HideButton" id="HideButton" onactivate="skillshotHideSettings()" />
+            <Panel class="SkillshotSettingsColumn">
+                <Label class="settingLabel" text="#skillshotBots" />
+                <Panel class="Control" id="botCountControl" />
+                <Panel class="padding" />
+                <Label class="settingLabel" text="#moveSpeed" />
+                <Panel class="Control" id="msControl" />
+                <Panel class="padding" />
+                <Label class="settingLabel" text="#skillshotReactionTime" />
+                <Panel class="Control" id="reactionTimeControl" />
+                <Panel class="padding" />
+                <Label class="settingLabel" text="#skillshotRunMode" />
+                <Panel class="radioRow">
+                    <RadioButton group="skillshotRunMode" class="radioRowButton" id="runStay">
+                        <Label text="#skillshotRunStay" />
+                    </RadioButton>
+                    <RadioButton group="skillshotRunMode" class="radioRowButton" id="runBase">
+                        <Label text="#skillshotRunBase" />
+                    </RadioButton>
+                    <RadioButton group="skillshotRunMode" class="radioRowButton" id="runRandom">
+                        <Label text="#skillshotRunRandom" />
+                    </RadioButton>
+                </Panel>
+                <ToggleButton id="dodgeToggle" class="customCheckbox" text="#skillshotDodge" />
+                <Panel class="padding" />
+                <Label class="settingLabel" text="#skillshotSpawnDistanceMin" />
+                <Panel class="Control" id="spawnMinControl" />
+                <Panel class="padding" />
+                <Label class="settingLabel" text="#skillshotSpawnDistanceMax" />
+                <Panel class="Control" id="spawnMaxControl" />
+                <Panel class="padding" />
+                <Label class="settingLabel" text="#skillshotDespawnDistance" />
+                <Panel class="Control" id="despawnDistanceControl" />
+                <Panel class="padding" />
+                <ToggleButton id="destinationDespawnToggle" class="customCheckbox" text="#skillshotDespawnOnDestination" />
+                <ToggleButton id="distanceDespawnToggle" class="customCheckbox" text="#skillshotDespawnOnMaxDistance" />
+                <Panel class="padding" />
+                <ToggleButton id="yashaKayaToggle" class="customCheckbox" text="#skillshotYashaKaya" />
+                <ToggleButton id="aetherLensToggle" class="customCheckbox" text="#skillshotAetherLens" />
+                <Panel class="padding" />
+                <Label class="settingLabel" text="#skillshotAoeItem" />
+                <Panel class="radioRow">
+                    <RadioButton group="skillshotAoe" class="radioRowButton" id="aoeNone">
+                        <Label text="#skillshotAoeNone" />
+                    </RadioButton>
+                    <RadioButton group="skillshotAoe" class="radioRowButton" id="aoeShiva">
+                        <Label text="#skillshotShiva" />
+                    </RadioButton>
+                    <RadioButton group="skillshotAoe" class="radioRowButton" id="aoeChasm">
+                        <Label text="#skillshotChasm" />
+                    </RadioButton>
+                </Panel>
+                <Panel class="padding" />
+                <Button class="SkillshotSideButton" id="switchTeamsButton" onactivate="skillshotSwitchTeams()">
+                    <Label text="#skillshotSwitchSides" />
+                </Button>
+                <Panel class="padding" />
+                <Label class="settingLabel" text="#skillshotEnemyPool" />
+                <Panel class="SkillshotPoolSummary">
+                    <Panel id="heroPoolSelectedIcons" class="SkillshotSelectedHeroes" />
+                    <Button class="SkillshotChangePoolButton" id="changeHeroPoolButton" onactivate="skillshotOpenHeroPool()">
+                        <Label text="#skillshotChangePool" />
+                    </Button>
+                </Panel>
+            </Panel>
+        </Panel>
+        <Panel id="heroPoolPopup" class="SkillshotPoolPopupLayer" hittest="true">
+            <Button class="SkillshotPoolPopupBackdrop" onactivate="skillshotCloseHeroPool()" />
+            <Panel class="SkillshotPoolPopup">
+                <Panel class="SkillshotPoolPopupHeader">
+                    <Label class="SkillshotPoolPopupTitle" text="#skillshotEnemyPool" />
+                    <Button class="SkillshotPoolPopupClose" onactivate="skillshotCloseHeroPool()">
+                        <Label text="×" />
+                    </Button>
+                </Panel>
+                <Label class="SkillshotPoolHint" text="#skillshotPoolHint" />
+                <Panel id="heroPoolList" class="SkillshotHeroPool" />
+            </Panel>
+        </Panel>
     </Panel>
 </root>

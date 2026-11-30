@@ -68,6 +68,7 @@ require('gamemodes/test_sandbox/test_sandbox')--for testing stuff, not actual ga
 require('gamemodes/aim_compet/aim_compet')
 require('gamemodes/invoke_training/invoke_training')
 require('gamemodes/invoker_procast/invoker_procast')
+require('gamemodes/skillshot_training/skillshot_training')
 --[[ require('gamemodes/aim_legacy/aim_legacy') ]]
 function GameMode:activateGameMode( args )
   GamemodeManager:SetActiveGamemode(args['gameModeName'])

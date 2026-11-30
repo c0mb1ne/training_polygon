@@ -10,25 +10,20 @@
         <include src="file://{resources}/scripts/custom_game/menu2snippets/sound_settings.js" />
         <include src="file://{resources}/scripts/custom_game/menu2snippets/gamemodes_hud/skillshot_training/menu_skillshot_training.js" />
     </scripts>
-    <Panel class="skillshot_training_Main">
+    <Panel class="skillshot_training_Menu">
         <Panel class="Col width100">
-            <Label class="menu_button_label" text="#skillshot_training"/>
-            <Label text="template gamemode for easy creation of file structures for future modes"/>
-            
+            <Label class="menu_button_label" text="#skillshot_training" />
+            <Label class="SkillshotMenuDescription" text="#skillshot_training_desc" />
+            <Label class="SkillshotSectionTitle" text="#skillshotChooseSpell" />
+            <Panel id="skillshotSpellList" class="SkillshotSpellList" />
             <Panel class="RowNoFill">
-                <Panel class="ColNoFill padding5">
-                    <Panel id="soundSettingsContainer" />
-                </Panel>
-                
+                <Panel id="soundSettingsContainer" class="ColNoFill padding5" />
             </Panel>
-
-            
-
-            <Panel class="RowNoFill">
+            <Panel class="RowNoFill SkillshotPlayRow">
                 <Button class="menu_button mode_play" id="menu_play" onactivate="startGame()">
-                    <Label class="mode_play_label" id="menu_play_label" text="Play"/>
+                    <Label class="mode_play_label" id="menu_play_label" text="#main_play" />
                 </Button>
-                <Label id="errorMsg"></Label>
+                <Label id="errorMsg" />
             </Panel>
         </Panel>
     </Panel>
