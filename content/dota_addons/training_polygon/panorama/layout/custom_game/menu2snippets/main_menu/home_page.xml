@@ -21,7 +21,7 @@
                             <Button id="boosty" class="small_button">
                                 <Label class="mode_play_label " text="boosty"/>
                             </Button>
-                            <Button id="patreon" class="small_button">
+                            <Button id="patreon" class="small_button Hidden">
                                 <Label class="mode_play_label" text="patreon"/>
                             </Button>
                             <Button id="telegram" class="small_button">

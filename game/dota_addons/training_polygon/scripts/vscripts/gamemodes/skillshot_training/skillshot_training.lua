@@ -56,8 +56,8 @@ function skillshot_training:Init()
     self.dodgeCandidateAngles = 16
     self.dodgeMoveDistances = {180, 300, 420}
     self.maxCastOrderWait = 5
-    self.debugDodge = true -- Temporary: one diagnostic block per cast, not per frame.
-    self.debugDrawDodge = true
+    self.debugDodge = false -- Temporary: one diagnostic block per cast, not per frame.
+    self.debugDrawDodge = false
     self.debugDrawDuration = 2.5
     self.maxStoneRemnants = 30
 
@@ -94,7 +94,8 @@ function skillshot_training:Init()
         },
         snapfire_mortimer_kisses={
             hero_name = "npc_dota_hero_snapfire", level = 3,
-            manual_dodge_trigger = true
+            shape = "area", radius_keys = {"impact_radius"},
+            --[[ manual_dodge_trigger = true ]]
         },
         muerta_dead_shot={
             hero_name = "npc_dota_hero_muerta", level = 1,
@@ -1097,7 +1098,12 @@ function skillshot_training:OrderFilter(event)
         return true
     end
     if self.selectedSpell=="snapfire_mortimer_kisses" then
-        --[[ DeepPrintTable(event) ]]
+        if self.playerHero:HasModifier("modifier_snapfire_mortimer_kisses") then
+            if event.order_type==1 and event.issuer_player_id_const~=-1 then
+                local targetVec=Vector(event.position_x,event.position_y,event.position_z)
+                self:ActivateDodgeFromPoint(targetVec, {radius=300, duration=1.2, source="snapfire_mortimer_kisses"})
+            end
+        end
     end
     if self.selectedSpell=="muerta_dead_shot" then
         local ability = EntIndexToHScript(event.entindex_ability or 0)
@@ -1699,6 +1705,7 @@ end
 
 function skillshot_training:ModifierGained(event)
     debugModifier(event)
+    --modifier_snapfire_mortimer_kisses
     if self.selectedSpell=="hoodwink_sharpshooter" then
         if event.name_const=="modifier_hoodwink_sharpshooter_windup" then
             Timers:CreateTimer(0,function()
