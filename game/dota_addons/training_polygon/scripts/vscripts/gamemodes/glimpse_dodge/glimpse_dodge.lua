@@ -42,15 +42,17 @@ function glimpse_dodge:Init()
             level = 1,
             castPoint = DotaDB:GetAbilityValue("kez_echo_slash", {"AbilityCastPoint"}, "0.2"),
             dodgeWindow = 0.1,
-            timebarDisabled=true
+            --[[ timebarDisabled=true ]]
         },
-        ember_spirit_sleight_of_fist = {
+        --todo:
+        --needs extra creep spawning controller
+--[[         ember_spirit_sleight_of_fist = {
             hero_name = "npc_dota_hero_ember_spirit",
             is_ability = true,
             level = 1,
             castPoint = 0,
             dodgeWindow = DotaDB:GetAbilityValue("naga_siren_mirror_image", {"AbilityValues", "attack_interval"}, "0.25")
-        },
+        }, ]]
         naga_siren_mirror_image = {
             hero_name = "npc_dota_hero_naga_siren",
             is_ability = true,
@@ -62,9 +64,10 @@ function glimpse_dodge:Init()
             hero_name = "npc_dota_hero_shredder",
             is_ability = true,
             level = 1,
-            castPoint = DotaDB:GetAbilityValue("shredder_timber_chain", {"AbilityCastPoint"}, "0.3"),
+            --[[ castPoint = DotaDB:GetAbilityValue("shredder_timber_chain", {"AbilityCastPoint"}, "0.3"), ]]
+            castPoint = 0,
             dodgeWindow = 0.1,
-            timebarDisabled=true
+            --[[ timebarDisabled=true ]]
         },
         chaos_knight_phantasm = {
             hero_name = "npc_dota_hero_chaos_knight",
