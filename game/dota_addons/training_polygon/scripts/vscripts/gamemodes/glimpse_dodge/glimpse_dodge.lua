@@ -44,6 +44,13 @@ function glimpse_dodge:Init()
             dodgeWindow = 0.1,
             timebarDisabled=true
         },
+        ember_spirit_sleight_of_fist = {
+            hero_name = "npc_dota_hero_ember_spirit",
+            is_ability = true,
+            level = 1,
+            castPoint = 0,
+            dodgeWindow = DotaDB:GetAbilityValue("naga_siren_mirror_image", {"AbilityValues", "attack_interval"}, "0.25")
+        },
         naga_siren_mirror_image = {
             hero_name = "npc_dota_hero_naga_siren",
             is_ability = true,
